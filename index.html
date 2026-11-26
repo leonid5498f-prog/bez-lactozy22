@@ -923,6 +923,8 @@ var SB_BUILTIN = {url:'https://oyeldteuxrnotrtponsi.supabase.co',
                   key:'sb_publishable_F6TwSP78UCmzW_ypRmFeNQ_hjHNqq-a'};
 var sbConfig = SB_BUILTIN;
 var sbClient = null, sbUser = null, sbLoading = false;
+/* адрес опубликованного приложения — сюда возвращает после входа по ссылке */
+var SITE_URL = 'https://leonid5498f-prog.github.io/bez-lactozy22/';
 var SQL_SETUP = "create table if not exists public.diary_entries (\n" +
 "  id bigint generated always as identity primary key,\n" +
 "  user_id uuid not null default auth.uid() references auth.users(id),\n" +
@@ -995,11 +997,11 @@ function renderAuth(){
       '<p class="muted" style="margin-bottom:10px;">Введи почту — пришлём ссылку для входа без пароля.</p>' +
       '<div class="search-bar" style="margin-bottom:10px;"><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="off"></div>' +
       '<button class="btn" id="sendLink" style="margin-bottom:0;">Выслать ссылку для входа</button>' +
-      '<p class="auth-note">Письмо придёт от Supabase — открой ссылку в нём на этом же устройстве. Вход через Google настраивается в Supabase (Authentication → Providers), инструкция в README.</p>';
+      '<p class="auth-note">Письмо придёт от Supabase — открой ссылку в нём. Если браузер скажет «localhost не отвечает»: зайди в Authentication → URL Configuration и в поля Site URL и Redirect URLs впиши адрес сайта (он в README).</p>';
     document.getElementById('sendLink').addEventListener('click', function(){
       var email = document.getElementById('authEmail').value.trim();
       if(!email || email.indexOf('@') < 0){ alert('Введи корректную почту.'); return; }
-      sbClient.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href } })
+      sbClient.auth.signInWithOtp({ email: email, options: { emailRedirectTo: SITE_URL } })
         .then(function(r){
           if(r.error){ alert('Не отправилось: ' + r.error.message); return; }
           alert('Готово! Проверь почту (и папку «Спам») — открой ссылку из письма.');
