@@ -128,6 +128,18 @@ input:focus,textarea:focus{border-color:var(--primary);}
 .chart-day{font-size:10px; color:var(--sub);}
 .chart-val{font-size:10px; color:var(--sub); font-variant-numeric:tabular-nums;}
 
+/* cabinet */
+.month-head{display:flex; align-items:center; gap:8px; margin-bottom:4px;}
+.month-nav{width:40px; height:36px; font-size:20px; padding:0;}
+.auth-note{font-size:12px; color:var(--sub); line-height:1.5; margin-top:8px;}
+.auth-user{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.auth-user .ic{width:40px; height:40px; border-radius:50%; background:#E4F4ED; color:var(--primary-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.auth-mail{font-size:14px; font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.code-block{background:#1c2b26; color:#c9e8dc; border-radius:8px; padding:10px 12px; font-size:11px; line-height:1.5; overflow-x:auto; white-space:pre; margin:8px 0; font-family:ui-monospace,Menlo,Consolas,monospace;}
+.small-btn{border:1px solid var(--border); background:var(--card); border-radius:8px; padding:9px 14px; font-size:13px; cursor:pointer; color:var(--text);}
+.small-btn.primary{background:var(--primary); border-color:var(--primary); color:#fff;}
+.row-btns{display:flex; gap:8px; margin-top:10px;}
+
 /* stats */
 .stat{display:flex; align-items:center; gap:12px;}
 .stat .ic{width:40px; height:40px; border-radius:10px; background:#E4F4ED; color:var(--primary-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
@@ -348,11 +360,36 @@ input:focus,textarea:focus{border-color:var(--primary);}
   </div>
 </section>
 
+<!-- ==================== КАБИНЕТ ==================== -->
+<section class="screen" id="s-cab">
+  <div class="hdr"><h1>Кабинет</h1><p>Твои записи за любой месяц и синхронизация</p></div>
+
+  <div class="card" id="authBox"></div>
+
+  <div class="card" id="monthBrowser">
+    <div class="month-head">
+      <button class="icon-btn ghost month-nav" id="monthPrev" title="Предыдущий месяц">‹</button>
+      <h3 id="monthTitle" style="margin:0; text-align:center; flex:1;"></h3>
+      <button class="icon-btn ghost month-nav" id="monthNext" title="Следующий месяц">›</button>
+    </div>
+    <div class="muted" id="monthStats" style="text-align:center; margin:6px 0 10px;"></div>
+    <div id="monthList"></div>
+  </div>
+
+  <div class="disc">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M12 2.1a9.9 9.9 0 1 1 0 19.8 9.9 9.9 0 0 1 0-19.8Zm0 7.4c.5 0 .9.37.9.83v6.35a.9.9 0 0 1-1.8 0V10.33c0-.46.4-.83.9-.83Z" fill="currentColor"/></svg>
+    <span>Без входа кабинет показывает записи этого устройства. Войди по почте — и дневник синхронизируется между телефоном и компьютером.</span>
+  </div>
+</section>
+
 <!-- ==================== НАВИГАЦИЯ ==================== -->
 <nav class="nav">
   <button class="on" data-go="s-home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 3.8H7A3.2 3.2 0 0 0 3.8 7v8.76c0 .81.44 1.56 1.16 1.94l5 2.69a2.8 2.8 0 0 0 2.64 0l5-2.69a2.2 2.2 0 0 0 1.16-1.94V7A3.2 3.2 0 0 0 17 3.8ZM7 2a5 5 0 0 0-5 5v8.76a4 4 0 0 0 2.1 3.52l5 2.7a4.8 4.8 0 0 0 4.8 0l5-2.7a4 4 0 0 0 2.1-3.52V7a5 5 0 0 0-5-5H7Z" fill="currentColor"/></svg>Главная<span class="ind"></span></button>
   <button data-go="s-prod"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M11.5 3a8.5 8.5 0 1 1-5.39 15.06L2.86 21.14a1 1 0 0 1-1.41-1.41l3.07-3.07A8.5 8.5 0 0 1 11.5 3Zm0 1.8a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4Z" fill="currentColor"/></svg>Продукты<span class="ind"></span></button>
   <button data-go="s-diary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.1 6c0-.5.4-.9.9-.9h14c.5 0 .9.4.9.9s-.4.9-.9.9H5a.9.9 0 0 1-.9-.9Zm0 6c0-.5.4-.9.9-.9h14c.5 0 .9.4.9.9s-.4.9-.9.9H5a.9.9 0 0 1-.9-.9Zm0 6c0-.5.4-.9.9-.9h14c.5 0 .9.4.9.9s-.4.9-.9.9H5a.9.9 0 0 1-.9-.9Z" fill="currentColor"/></svg>Дневник<span class="ind"></span></button>
+  <button data-go="s-cab"><svg style="margin:0 auto;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.9997 12.8779C16.0197 12.878 19.4393 15.3848 20.7048 18.8828C21.0812 19.9234 20.2782 20.8962 19.2038 21.0137L18.9861 21.0264H5.0134L4.79562 21.0137C3.7213 20.8961 2.91743 19.9233 3.29367 18.8828C4.55905 15.3847 7.9797 12.8781 11.9997 12.8779ZM11.9997 14.6777C8.84467 14.6779 6.17462 16.5794 5.09152 19.2256H18.9079C17.8248 16.5793 15.1549 14.6778 11.9997 14.6777ZM12.2312 3.00586C14.6088 3.1264 16.4997 5.09239 16.4997 7.5L16.4939 7.73145C16.3734 10.1091 14.4073 11.9999 11.9997 12C9.59225 11.9998 7.62604 10.109 7.50558 7.73145L7.49973 7.5C7.49973 5.01485 9.51462 3.00021 11.9997 3L12.2312 3.00586ZM11.9997 4.7998C10.5087 4.80001 9.29953 6.00896 9.29953 7.5C9.29953 8.99104 10.5087 10.2 11.9997 10.2002C13.4908 10.2001 14.6999 8.99112 14.6999 7.5C14.6999 6.00888 13.4908 4.79989 11.9997 4.7998Z" fill="currentColor"/>
+</svg>Кабинет<span class="ind"></span></button>
   <button data-go="s-calc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.24 6.2c.47-2.4 3.65-2.97 4.92-.87a.9.9 0 0 1-1.54.93c-.41-.69-1.45-.5-1.61.28l-.38 1.97h1.71a.9.9 0 0 1 0 1.8h-2.06l-1.42 7.27c-.6 3.07-4.94 3.23-5.76.2a.9.9 0 1 1 1.74-.47c.32 1.18 2.02 1.12 2.26-.09l1.35-6.91H7.7a.9.9 0 0 1 0-1.8h2.09l.45-2.31Zm6.98 6.55a.9.9 0 0 1 1.27 1.27l-1.62 1.63 1.62 1.62a.9.9 0 1 1-1.27 1.27l-1.63-1.62-1.62 1.62a.9.9 0 1 1-1.27-1.27l1.62-1.62-1.62-1.63a.9.9 0 0 1 1.27-1.27l1.62 1.63 1.63-1.63Z" fill="currentColor"/></svg>Фермент<span class="ind"></span></button>
   <button data-go="s-guide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2.1a9.9 9.9 0 1 1 0 19.8 9.9 9.9 0 0 1 0-19.8Zm0 7.4c.5 0 .9.37.9.83v6.35a.9.9 0 0 1-1.8 0V10.33c0-.46.4-.83.9-.83Z" fill="currentColor"/></svg>Ещё<span class="ind"></span></button>
 </nav>
@@ -361,30 +398,95 @@ input:focus,textarea:focus{border-color:var(--primary);}
 
 /* ================= ДАННЫЕ ================= */
 var PRODUCTS = [
+  /* молочные продукты */
   {n:"Молоко коровье 3,2%", lvl:3, g:"4,8 г/100 мл"},
+  {n:"Молоко 1,5%", lvl:3, g:"4,9 г/100 мл"},
+  {n:"Молоко козье свежее", lvl:3, g:"4,1 г/100 мл"},
   {n:"Молоко безлактозное", lvl:0, g:"<0,1 г/100 мл"},
+  {n:"Молоко топлёное", lvl:3, g:"4,2 г/100 мл"},
+  {n:"Сливки 10%", lvl:3, g:"3,1 г/100 г"},
+  {n:"Сливки 33%", lvl:3, g:"3,2 г/100 г"},
+  {n:"Сливки растительные (без молока)", lvl:0, g:"0 г"},
+  {n:"Сметана 15–30%", lvl:2, g:"2,6–2,8 г/100 г"},
+  {n:"Творог 5%", lvl:2, g:"2,7 г/100 г"},
+  {n:"Творожная паста / десерт", lvl:2, g:"3 г/100 г"},
+  {n:"Сырники готовые", lvl:2, g:"3–4 г/100 г", h:"творог, молоко"},
+  {n:"Йогурт натуральный", lvl:2, g:"3,5 г/100 г"},
+  {n:"Йогурт греческий", lvl:2, g:"4 г/100 г"},
+  {n:"Йогурт питьевой с фруктами", lvl:2, g:"4–5 г/100 г"},
+  {n:"Кефир", lvl:2, g:"3,8 г/100 мл"},
+  {n:"Ряженка", lvl:3, g:"4,2 г/100 мл"},
+  {n:"Варенец", lvl:3, g:"4,3 г/100 мл"},
+  {n:"Ацидофилин", lvl:2, g:"3,5 г/100 мл"},
+  {n:"Молочная сыворотка", lvl:3, g:"4,5 г/100 мл"},
+  {n:"Сгущённое молоко", lvl:3, g:"9–10 г/100 г"},
+  {n:"Сухое молоко", lvl:3, g:"до 36 г/100 г"},
+  {n:"Сухие сливки (кофейные)", lvl:3, g:"до 40 г/100 г", h:"часто: сухое молоко, сыворотка"},
+  /* сыры */
+  {n:"Сыр чеддер выдержанный", lvl:0, g:"<0,1 г/100 г"},
+  {n:"Сыр пармезан", lvl:0, g:"<0,1 г/100 г"},
+  {n:"Сыр гранд падано", lvl:0, g:"<0,1 г/100 г"},
+  {n:"Сыр эмменталлер", lvl:0, g:"~0 г"},
+  {n:"Сыр моцарелла", lvl:2, g:"1–3 г/100 г"},
+  {n:"Сыр адыгейский", lvl:2, g:"1–2 г/100 г"},
+  {n:"Сыр российский полутвёрдый", lvl:2, g:"1–2 г/100 г"},
+  {n:"Сыр плавленый", lvl:3, g:"7–14 г/100 г", h:"сухое молоко, сыворотка"},
+  {n:"Крем-сыр / творожный сыр", lvl:2, g:"3 г/100 г"},
+  {n:"Брынза", lvl:1, g:"~1 г/100 г"},
+  {n:"Камамбер / бри", lvl:1, g:"0,1–1 г/100 г"},
+  /* масла и спреды */
+  {n:"Масло сливочное 82,5%", lvl:1, g:"0,5–1 г/100 г"},
+  {n:"Гхи (топлёное масло)", lvl:0, g:"<0,1 г/100 г"},
+  {n:"Маргарин", lvl:1, g:"0,5–2 г/100 г", h:"иногда: сухое молоко"},
+  {n:"Спред молочный", lvl:1, g:"1–3 г/100 г", h:"часто: молочные компоненты"},
+  {n:"Майонез обычный", lvl:1, g:"0,5–1 г/100 г", h:"иногда: сыворотка"},
+  {n:"Майонез веганский", lvl:0, g:"0 г"},
+  /* напитки */
   {n:"Овсяный напиток", lvl:0, g:"0 г"},
   {n:"Соевый напиток", lvl:0, g:"0 г"},
   {n:"Миндальный напиток", lvl:0, g:"0 г"},
-  {n:"Сливки 33%", lvl:3, g:"3,2 г/100 г"},
-  {n:"Сметана", lvl:2, g:"2,8 г/100 г"},
-  {n:"Творог 5%", lvl:2, g:"2,7 г/100 г"},
-  {n:"Йогурт натуральный", lvl:2, g:"3,5 г/100 г"},
-  {n:"Кефир", lvl:2, g:"3,8 г/100 мл"},
-  {n:"Мороженое сливочное", lvl:3, g:"6,5 г/100 г", h:"сухое молоко, сливки"},
+  {n:"Рисовый напиток", lvl:0, g:"0 г"},
+  {n:"Кокосовое молоко (банка)", lvl:0, g:"0 г"},
+  {n:"Капучино", lvl:3, g:"4–6 г на чашку", h:"молоко"},
+  {n:"Латте 350 мл", lvl:3, g:"9–12 г на чашку", h:"молоко"},
+  {n:"Раф-кофе", lvl:3, g:"10–14 г на чашку", h:"сливки"},
+  {n:"Какао / шоколадный напиток из порошка", lvl:3, g:"до 20 г на порцию", h:"сухое молоко, сыворотка"},
+  /* сладости и десерты */
   {n:"Молочный шоколад", lvl:3, g:"9,5 г/100 г", h:"сухое молоко, сыворотка"},
-  {n:"Сыр твёрдый чеддер", lvl:0, g:"<0,1 г/100 г"},
-  {n:"Сыр твёрдый пармезан", lvl:0, g:"<0,1 г/100 г"},
-  {n:"Сыр плавленый", lvl:3, g:"7–14 г/100 г", h:"сухое молоко, сыворотка"},
-  {n:"Сыр мягкий (камамбер, бри)", lvl:1, g:"~0,1–1 г/100 г"},
-  {n:"Масло сливочное", lvl:1, g:"0,5–1 г/100 г"},
-  {n:"Топлёное масло (гхи)", lvl:0, g:"<0,1 г/100 г"},
-  {n:"Какао-порошок", lvl:2, g:"до 5 г/100 г (смотри состав)", h:"часто: сухое молоко"},
+  {n:"Тёмный шоколад", lvl:1, g:"0,5–2 г/100 г", h:"в дешёвых: сухое молоко"},
+  {n:"Белый шоколад", lvl:3, g:"до 12 г/100 г", h:"сухое молоко"},
+  {n:"Мороженое сливочное", lvl:3, g:"6,5 г/100 г", h:"сухое молоко, сливки"},
+  {n:"Сорбет / фруктовый лёд", lvl:0, g:"0 г"},
+  {n:"Карамель молочная", lvl:2, g:"3–5 г/100 г", h:"молоко, сыворотка"},
+  {n:"Ирис", lvl:2, g:"3–4 г/100 г", h:"молоко, сливки"},
+  {n:"Панна-котта", lvl:2, g:"3–4 г/100 г", h:"сливки"},
+  {n:"Тирамису", lvl:2, g:"2–5 г/100 г", h:"маскарпоне, сливки"},
+  {n:"Крем-карамель / флан", lvl:2, g:"3–4 г/100 г", h:"молоко, сливки"},
+  /* выпечка и хлеб */
   {n:"Белый хлеб", lvl:1, g:"до 2 г/100 г", h:"иногда: сухое молоко, сыворотка"},
-  {n:"Сдобная выпечка", lvl:2, g:"2–5 г/100 г", h:"часто: сливки, сухое молоко"},
+  {n:"Багет", lvl:1, g:"до 1 г/100 г"},
+  {n:"Сдобная булочка", lvl:2, g:"2–5 г/100 г", h:"часто: сливки, сухое молоко"},
+  {n:"Круассан", lvl:2, g:"2–4 г/100 г", h:"часто: молоко, масло"},
+  {n:"Пирог с творогом", lvl:2, g:"2–4 г/100 г", h:"творог"},
+  {n:"Панкейки / оладьи готовые", lvl:2, g:"3–5 г/100 г", h:"молоко, кефир"},
+  /* соусы и готовые блюда */
+  {n:"Кетчуп", lvl:1, g:"до 1 г/100 г"},
+  {n:"Соус бешамель", lvl:2, g:"3–4 г/100 г", h:"молоко, сливки"},
+  {n:"Соус альфредо", lvl:2, g:"3–4 г/100 г", h:"сливки, пармезан"},
+  {n:"Грибной/овощной крем-суп в кафе", lvl:2, g:"2–4 г/100 г", h:"часто: сливки"},
+  {n:"Готовая молочная каша", lvl:2, g:"3–5 г/100 г", h:"молоко, сухое молоко"},
+  /* колбасы и мясное */
   {n:"Колбаса варёная", lvl:2, g:"до 3 г/100 г", h:"иногда: сухое молоко, лактоза"},
-  {n:"Протеиновый порошок", lvl:2, g:"зависит от типа", h:"избегай: концентрат сыворотки, казеинат"},
-  {n:"Маргарин", lvl:1, g:"0,5–2 г/100 г", h:"иногда: сухое молоко"}
+  {n:"Сосиски", lvl:2, g:"1–3 г/100 г", h:"иногда: сухое молоко"},
+  {n:"Паштет", lvl:1, g:"до 2 г/100 г", h:"иногда: сливки, молоко"},
+  /* спортивное питание и прочее */
+  {n:"Какао-порошок натуральный", lvl:1, g:"0,5–1 г/100 г", h:"проверяй: часто добавляют сухое молоко"},
+  {n:"Протеин сывороточный (whey)", lvl:3, g:"до 12 г на порцию", h:"концентрат сыворотки, лактоза"},
+  {n:"Протеин казеиновый", lvl:3, g:"до 2 г на порцию", h:"казеин"},
+  {n:"Протеин растительный", lvl:0, g:"0 г"},
+  {n:"Тофу твёрдый", lvl:0, g:"0 г"},
+  {n:"Тофу шёлковый", lvl:0, g:"0 г"},
+  {n:"Гречка, рис, мясо, рыба, овощи", lvl:0, g:"0 г — базовая безопасная база"}
 ];
 var LVL_NAMES = ["Без лактозы","Низкий","Средний","Высокий"];
 var HIDDEN = {
@@ -404,6 +506,7 @@ var WAITER = {
 /* ================= НАВИГАЦИЯ ================= */
 function go(id){
   if(id !== 's-prod') stopScanner();
+  if(id === 's-cab') renderMonth();
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
   document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go===id); });
   window.scrollTo({top:0});
@@ -533,7 +636,7 @@ document.getElementById('saveEntry').addEventListener('click', function(){
   document.getElementById('mealText').value = '';
   document.getElementById('enzymeDose').value = '';
   sel.forEach(function(c){ c.classList.remove('sel'); });
-  renderDiary(); renderStats();
+  renderDiary(); renderStats(); pushLocal();
 });
 
 function renderDiary(){
@@ -589,7 +692,7 @@ function renderDiary(){
 document.getElementById('entriesList').addEventListener('click', function(e){
   var b = e.target.closest('.del'); if(!b) return;
   var entries = loadEntries(); entries.splice(+b.dataset.i, 1);
-  saveEntries(entries); renderDiary(); renderStats();
+  saveEntries(entries); renderDiary(); renderStats(); pushLocal();
 });
 
 /* ================= СТАТИСТИКА ================= */
@@ -613,7 +716,7 @@ function renderStats(){
 
 
 /* ================= СКАНЕР ШТРИХКОДОВ ================= */
-var scannerOn = false, quaggaLoaded = false, quaggaLoading = false, lastCode = '';
+var scannerOn = false, quaggaLoaded = false, quaggaLoading = false, lastCode = '', lastDetect = 0;
 
 function loadQuagga(cb){
   if(window.Quagga){ cb(); return; }
@@ -632,30 +735,61 @@ function startScanner(){
       alert('Камера недоступна в этом браузере. Введи код вручную.'); return;
     }
     var vp = document.getElementById('scanViewport');
-    vp.innerHTML = '<div id="qvp" style="position:absolute;inset:0;"></div><div class="laser"></div><div class="hint">Наведи на штрихкод — распознаю сам</div>';
+    vp.innerHTML = '<div id="qvp" style="position:absolute;inset:0;"></div><div class="laser"></div><div class="hint" id="scanHint">Запускаю камеру…</div>';
     Quagga.init({
       inputStream: { name:'live', type:'LiveStream', target: document.getElementById('qvp'),
-                     constraints: { facingMode:'environment' } },
-      decoder: { readers: ['ean_reader','ean_8_reader','upc_reader','code_128_reader'] },
+                     constraints: { facingMode:'environment', width:{ideal:1280}, height:{ideal:720} },
+                     area: { top:'25%', right:'10%', bottom:'25%', left:'10%' } },
+      locator: { patchSize:'medium', halfSample:true },
+      numOfWorkers: (navigator.hardwareConcurrency ? Math.min(4, navigator.hardwareConcurrency) : 2),
+      frequency: 10,
+      decoder: { readers: ['ean_reader','ean_8_reader','upc_reader','upc_e_reader'] },
       locate: true
     }, function(err){
-      if(err){ vp.innerHTML = '<div class="scan-off">Не получилось запустить камеру.<br>'+esc(String(err))+'<br>Можно ввести код вручную.</div>'; return; }
+      if(err){
+        vp.innerHTML = '<div class="scan-off">Не получилось запустить камеру.<br>'+esc(String(err))+
+          '<br>Проверь разрешение на камеру в настройках браузера.<br>Можно ввести код вручную.</div>';
+        return;
+      }
       Quagga.start();
       scannerOn = true;
+      var hint = document.getElementById('scanHint');
+      if(hint) hint.textContent = 'Ищу штрихкод… Держи телефон ровнее и ближе';
       document.getElementById('camToggle').textContent = 'Выключить камеру';
     });
     Quagga.offDetected();
     Quagga.onDetected(function(res){
       var code = res.codeResult.code;
-      if(code === lastCode) return;
-      lastCode = code;
+      /* проверка контрольной суммы EAN/UPC — отсекает ложные срабатывания */
+      if(!checksumOk(code)) return;
+      /* средняя ошибка распознавания — чем ниже, тем увереннее */
+      var err = detectionErr(res);
+      if(err > 0.15) return;
+      var now = Date.now();
+      if(code === lastCode && now - lastDetect < 2500) return;
+      lastCode = code; lastDetect = now;
       stopScanner();
       lookupBarcode(code);
-      setTimeout(function(){ lastCode=''; }, 3000);
     });
   });
 }
-function stopScanner(){
+/* контрольная сумма штрихкода: принимаем только валидные EAN-8/UPC/EAN-13 */
+function checksumOk(code){
+  if(!/^\d+$/.test(code)) return true;
+  if(code.length !== 8 && code.length !== 12 && code.length !== 13) return true;
+  var d = code.split('').map(Number);
+  var check = d[d.length-1], sum = 0;
+  for(var i = d.length-2; i >= 0; i--){
+    sum += d[i] * ((d.length-2-i) % 2 === 0 ? 3 : 1);
+  }
+  return (10 - (sum % 10)) % 10 === check;
+}
+function detectionErr(res){
+  var cs = (res.codeResult && res.codeResult.decodedCodes) || [];
+  var sum = 0, n = 0;
+  cs.forEach(function(c){ if(typeof c.error === 'number'){ sum += c.error; n++; } });
+  return n ? sum / n : 1;
+}function stopScanner(){
   if(window.Quagga && scannerOn){ try{ Quagga.stop(); }catch(e){} }
   scannerOn = false;
   var btn = document.getElementById('camToggle');
@@ -781,6 +915,200 @@ function renderWeekChart(){
       days.reduce(function(a,d){ return a + d.count; }, 0);
 }
 
+
+/* ================= КАБИНЕТ: АВТОРИЗАЦИЯ И СИНХРОНИЗАЦИЯ ================= */
+var SB_KEY = 'lacto_supabase';
+var sbConfig = (function(){ try { return JSON.parse(localStorage.getItem(SB_KEY)); } catch(e){ return null; } })();
+var sbClient = null, sbUser = null, sbLoading = false;
+var SQL_SETUP = "create table if not exists public.diary_entries (\n" +
+"  id bigint generated always as identity primary key,\n" +
+"  user_id uuid not null default auth.uid() references auth.users(id),\n" +
+"  meal text not null,\n" +
+"  dose text,\n" +
+"  syms text[] not null default '{}',\n" +
+"  ts bigint not null,\n" +
+"  unique (user_id, ts, meal)\n" +
+");\n" +
+"alter table public.diary_entries enable row level security;\n" +
+"create policy \"own rows\" on public.diary_entries\n" +
+"  for all using (auth.uid() = user_id)\n" +
+"  with check (auth.uid() = user_id);";
+
+function loadSupabaseLib(cb){
+  if(window.supabase && window.supabase.createClient){ cb(); return; }
+  if(sbLoading){ var t=setInterval(function(){ if(window.supabase){ clearInterval(t); cb(); } },200); return; }
+  sbLoading = true;
+  var sc = document.createElement('script');
+  sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  sc.onload = function(){ cb(); };
+  sc.onerror = function(){ sbLoading=false; alert('Не удалось загрузить модуль авторизации. Проверь интернет.'); };
+  document.head.appendChild(sc);
+}
+
+function sbInit(){
+  if(!sbConfig || !sbConfig.url || !sbConfig.key) return;
+  loadSupabaseLib(function(){
+    if(!sbClient){
+      sbClient = window.supabase.createClient(sbConfig.url, sbConfig.key);
+      sbClient.auth.onAuthStateChange(function(event, session){
+        sbUser = session ? session.user : null;
+        renderAuth();
+        if(sbUser) syncNow(true);
+        else { renderMonth(); }
+      });
+    }
+    sbClient.auth.getSession().then(function(r){
+      sbUser = r.data && r.data.session ? r.data.session.user : null;
+      renderAuth();
+      if(sbUser) syncNow(true);
+    });
+  });
+}
+
+function renderAuth(){
+  var box = document.getElementById('authBox');
+  if(!sbConfig){
+    box.innerHTML = '<h3>Облако не подключено</h3>' +
+      '<p class="muted" style="margin-bottom:8px;">Для входа и синхронизации нужен бесплатный проект Supabase (5 минут, один раз):</p>' +
+      '<p class="auth-note">1. Зайди на supabase.com → Start your project → New project (запомни пароль базы).<br>' +
+      '2. В левом меню: SQL Editor → New query → вставь код ниже → Run.</p>' +
+      '<div class="code-block">' + esc(SQL_SETUP) + '</div>' +
+      '<p class="auth-note">3. Settings → API: скопируй Project URL и anon public key сюда:</p>' +
+      '<div class="search-bar" style="margin-bottom:8px;"><input id="sbUrl" placeholder="Project URL, напр. https://xyz.supabase.co" autocomplete="off"></div>' +
+      '<div class="search-bar" style="margin-bottom:10px;"><input id="sbKey" placeholder="anon public key" autocomplete="off"></div>' +
+      '<button class="btn" id="sbSave" style="margin-bottom:0;">Сохранить и подключить</button>';
+    document.getElementById('sbSave').addEventListener('click', function(){
+      var u = document.getElementById('sbUrl').value.trim();
+      var k = document.getElementById('sbKey').value.trim();
+      if(!u || !k){ alert('Вставь оба ключа из Settings → API.'); return; }
+      localStorage.setItem(SB_KEY, JSON.stringify({url:u, key:k}));
+      sbConfig = {url:u, key:k}; sbClient = null;
+      renderAuth(); sbInit();
+    });
+    return;
+  }
+  if(!sbUser){
+    box.innerHTML = '<h3>Вход в кабинет</h3>' +
+      '<p class="muted" style="margin-bottom:10px;">Введи почту — пришлём ссылку для входа без пароля.</p>' +
+      '<div class="search-bar" style="margin-bottom:10px;"><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="off"></div>' +
+      '<button class="btn" id="sendLink" style="margin-bottom:0;">Выслать ссылку для входа</button>' +
+      '<p class="auth-note">Письмо придёт от Supabase — открой ссылку в нём на этом же устройстве. Вход через Google настраивается в Supabase (Authentication → Providers), инструкция в README.</p>';
+    document.getElementById('sendLink').addEventListener('click', function(){
+      var email = document.getElementById('authEmail').value.trim();
+      if(!email || email.indexOf('@') < 0){ alert('Введи корректную почту.'); return; }
+      sbClient.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href } })
+        .then(function(r){
+          if(r.error){ alert('Не отправилось: ' + r.error.message); return; }
+          alert('Готово! Проверь почту (и папку «Спам») — открой ссылку из письма.');
+        });
+    });
+    return;
+  }
+  box.innerHTML = '<div class="auth-user"><div class="ic">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M11.9997 12.8779C16.0197 12.878 19.4393 15.3848 20.7048 18.8828C21.0812 19.9234 20.2782 20.8962 19.2038 21.0137L18.9861 21.0264H5.0134L4.79562 21.0137C3.7213 20.8961 2.91743 19.9233 3.29367 18.8828C4.55905 15.3847 7.9797 12.8781 11.9997 12.8779ZM11.9997 14.6777C8.84467 14.6779 6.17462 16.5794 5.09152 19.2256H18.9079C17.8248 16.5793 15.1549 14.6778 11.9997 14.6777ZM12.2312 3.00586C14.6088 3.1264 16.4997 5.09239 16.4997 7.5L16.4939 7.73145C16.3734 10.1091 14.4073 11.9999 11.9997 12C9.59225 11.9998 7.62604 10.109 7.50558 7.73145L7.49973 7.5C7.49973 5.01485 9.51462 3.00021 11.9997 3L12.2312 3.00586Z" fill="currentColor"/></svg></div>' +
+      '<div style="flex:1;min-width:0;"><div class="auth-mail">' + esc(sbUser.email || 'Вход выполнен') + '</div>' +
+      '<div class="muted" style="font-size:12px;" id="syncStatus">Облако подключено</div></div></div>' +
+      '<div class="row-btns">' +
+      '<button class="small-btn primary" id="syncBtn" style="flex:1;">Синхронизировать</button>' +
+      '<button class="small-btn" id="logoutBtn">Выйти</button></div>';
+  document.getElementById('syncBtn').addEventListener('click', function(){ syncNow(false); });
+  document.getElementById('logoutBtn').addEventListener('click', function(){
+    sbClient.auth.signOut().then(function(){ sbUser = null; renderAuth(); renderMonth(); });
+  });
+}
+
+function setSyncStatus(t){ var el = document.getElementById('syncStatus'); if(el) el.textContent = t; }
+
+/* двусторонняя синхронизация: объединение локальных и облачных записей */
+function syncNow(silent){
+  if(!sbClient || !sbUser) return;
+  setSyncStatus('Синхронизация…');
+  sbClient.from('diary_entries').select('*').then(function(r){
+    if(r.error){ setSyncStatus('Ошибка: ' + r.error.message); return; }
+    var remote = r.data || [];
+    var local = loadEntries();
+    var key = function(e){ return e.ts + '|' + e.meal; };
+    var remoteKeys = {}, toUpload = [];
+    remote.forEach(function(row){ remoteKeys[key(row)] = row; });
+    local.forEach(function(e){ if(!remoteKeys[key(e)]) toUpload.push({meal:e.meal, dose:e.dose, syms:e.syms, ts:e.ts}); });
+    var toLocal = remote.filter(function(row){ return !local.some(function(e){ return key(e) === key(row); }); })
+                        .map(function(row){ return {meal:row.meal, dose:row.dose||'', syms:row.syms||[], ts:row.ts}; });
+    function finish(){
+      if(toLocal.length){
+        var merged = loadEntries().concat(toLocal).sort(function(a,b){ return b.ts - a.ts; });
+        saveEntries(merged);
+      }
+      renderDiary(); renderStats(); renderMonth();
+      setSyncStatus('Синхронизировано · записей: ' + loadEntries().length);
+    }
+    if(toUpload.length){
+      sbClient.from('diary_entries').upsert(toUpload, { onConflict: 'user_id,ts,meal' }).then(function(u2){
+        if(u2.error){ setSyncStatus('Ошибка записи: ' + u2.error.message); return; }
+        finish();
+      });
+    } else finish();
+  });
+}
+/* тихая выгрузка после сохранения/удаления локально */
+function pushLocal(){
+  if(!sbClient || !sbUser) return;
+  var local = loadEntries().map(function(e){ return {meal:e.meal, dose:e.dose, syms:e.syms, ts:e.ts}; });
+  sbClient.from('diary_entries').upsert(local, { onConflict: 'user_id,ts,meal' }).catch(function(){});
+}
+
+/* ================= КАБИНЕТ: ПРОСМОТР МЕСЯЦЕВ ================= */
+var cabMonth = (function(){ var d = new Date(); return {y:d.getFullYear(), m:d.getMonth()}; })();
+function renderMonth(){
+  var entries = loadEntries();
+  var el = document.getElementById('monthList');
+  var months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  document.getElementById('monthTitle').textContent = months[cabMonth.m] + ' ' + cabMonth.y;
+  var inMonth = entries.filter(function(e){
+    var d = new Date(e.ts); return d.getFullYear()===cabMonth.y && d.getMonth()===cabMonth.m;
+  });
+  var reacts = inMonth.filter(function(e){ return e.syms.some(function(s){ return s !== 'Норма'; }); });
+  var symsCount = {};
+  inMonth.forEach(function(e){ e.syms.forEach(function(s){ if(s!=='Норма') symsCount[s]=(symsCount[s]||0)+1; }); });
+  var top = Object.keys(symsCount).sort(function(a,b){ return symsCount[b]-symsCount[a]; }).slice(0,3)
+    .map(function(s){ return s.toLowerCase() + ' ×' + symsCount[s]; }).join(', ');
+  document.getElementById('monthStats').textContent = inMonth.length
+    ? inMonth.length + ' записей · реакций: ' + reacts.length + (top ? ' · чаще всего: ' + top : '')
+    : 'Записей нет — отмечай приёмы пищи в дневнике';
+  /* стрелка «вперёд» не уходит в будущее */
+  var now = new Date();
+  document.getElementById('monthNext').style.visibility =
+    (cabMonth.y > now.getFullYear() || (cabMonth.y === now.getFullYear() && cabMonth.m >= now.getMonth())) ? 'hidden' : 'visible';
+  if(!inMonth.length){
+    el.innerHTML = '<div class="empty">В этом месяце пока пусто</div>'; return;
+  }
+  /* группировка по дням */
+  var html = '', lastDay = null;
+  inMonth.forEach(function(e, i){
+    var d = new Date(e.ts);
+    var dayKey = d.toDateString();
+    if(dayKey !== lastDay){
+      html += '<div class="day-header">' + d.toLocaleDateString('ru-RU',{weekday:'long', day:'numeric', month:'long'}) + '</div>';
+      lastDay = dayKey;
+    }
+    var react = e.syms.some(function(s){ return s !== 'Норма'; });
+    var badge = react
+      ? '<span class="badge badge-hot">Реакция: ' + e.syms.filter(function(x){return x!=='Норма';}).map(esc).join(', ') + '</span>'
+      : '<span class="badge badge-ok">Без реакции</span>';
+    var dose = e.dose ? ' · фермент ' + esc(e.dose) + ' FCC' : '';
+    html += '<div class="entry' + (react ? ' entry-hot' : '') + '">' +
+      '<span class="entry-dot ' + (react ? 'ed-hot' : 'ed-ok') + '"></span>' +
+      '<div style="flex:1;min-width:0;"><div>' + esc(e.meal) + dose + '</div>' + badge + '</div>' +
+      '<span class="tm">' + d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) + '</span></div>';
+  });
+  el.innerHTML = html;
+}
+document.getElementById('monthPrev').addEventListener('click', function(){
+  cabMonth.m--; if(cabMonth.m < 0){ cabMonth.m = 11; cabMonth.y--; } renderMonth();
+});
+document.getElementById('monthNext').addEventListener('click', function(){
+  cabMonth.m++; if(cabMonth.m > 11){ cabMonth.m = 0; cabMonth.y++; } renderMonth();
+});
+
 /* ================= КАЛЬКУЛЯТОР ================= */
 var lact = document.getElementById('lactRange');
 function calcFcc(){
@@ -818,7 +1146,7 @@ document.getElementById('copyCard').addEventListener('click', function(){
 });
 
 /* ================= ИНИЦИАЛИЗАЦИЯ ================= */
-renderDiary(); renderStats(); renderWeekChart();
+renderDiary(); renderStats(); renderWeekChart(); renderMonth(); renderAuth(); sbInit();
 </script>
 </body>
 </html>
