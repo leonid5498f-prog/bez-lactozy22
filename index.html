@@ -918,7 +918,10 @@ function renderWeekChart(){
 
 /* ================= КАБИНЕТ: АВТОРИЗАЦИЯ И СИНХРОНИЗАЦИЯ ================= */
 var SB_KEY = 'lacto_supabase';
-var sbConfig = (function(){ try { return JSON.parse(localStorage.getItem(SB_KEY)); } catch(e){ return null; } })();
+/* ключи зашиты: publishable key безопасен для публичного кода, защита — политики RLS */
+var SB_BUILTIN = {url:'https://oyeldteuxrnotrtponsi.supabase.co',
+                  key:'sb_publishable_F6TwSP78UCmzW_ypRmFeNQ_hjHNqq-a'};
+var sbConfig = SB_BUILTIN;
 var sbClient = null, sbUser = null, sbLoading = false;
 var SQL_SETUP = "create table if not exists public.diary_entries (\n" +
 "  id bigint generated always as identity primary key,\n" +
