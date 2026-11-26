@@ -994,18 +994,32 @@ function renderAuth(){
   }
   if(!sbUser){
     box.innerHTML = '<h3>Вход в кабинет</h3>' +
-      '<p class="muted" style="margin-bottom:10px;">Введи почту — пришлём ссылку для входа без пароля.</p>' +
-      '<div class="search-bar" style="margin-bottom:10px;"><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="off"></div>' +
-      '<button class="btn" id="sendLink" style="margin-bottom:0;">Выслать ссылку для входа</button>' +
-      '<p class="auth-note">Письмо придёт от Supabase — открой ссылку в нём. Если браузер скажет «localhost не отвечает»: зайди в Authentication → URL Configuration и в поля Site URL и Redirect URLs впиши адрес сайта (он в README).</p>';
-    document.getElementById('sendLink').addEventListener('click', function(){
+      '<p class="muted" style="margin-bottom:10px;">Почта и пароль — без писем и ссылок. Нет аккаунта? Пароль создаст его автоматически.</p>' +
+      '<div class="search-bar" style="margin-bottom:8px;"><input id="authEmail" type="email" placeholder="Почта" autocomplete="off"></div>' +
+      '<div class="search-bar" style="margin-bottom:10px;"><input id="authPass" type="password" placeholder="Пароль" autocomplete="off"></div>' +
+      '<button class="btn" id="doAuth" style="margin-bottom:0;">Войти / Создать аккаунт</button>';
+    document.getElementById('doAuth').addEventListener('click', function(){
       var email = document.getElementById('authEmail').value.trim();
+      var pass = document.getElementById('authPass').value;
       if(!email || email.indexOf('@') < 0){ alert('Введи корректную почту.'); return; }
-      sbClient.auth.signInWithOtp({ email: email, options: { emailRedirectTo: SITE_URL } })
-        .then(function(r){
-          if(r.error){ alert('Не отправилось: ' + r.error.message); return; }
-          alert('Готово! Проверь почту (и папку «Спам») — открой ссылку из письма.');
+      if(pass.length < 6){ alert('Пароль — минимум 6 символов.'); return; }
+      sbClient.auth.signInWithPassword({ email: email, password: pass }).then(function(r){
+        if(r.data && r.data.session){ return; } /* вошли */
+        /* нет такого аккаунта с этим паролем — пробуем зарегистрировать */
+        return sbClient.auth.signUp({ email: email, password: pass }).then(function(r2){
+          if(r2.error){
+            var msg = r2.error.message || '';
+            if(msg.toLowerCase().indexOf('already') >= 0){
+              alert('Этот email уже зарегистрирован, но пароль не подходит.\\n\\nЕсли это твой аккаунт и пароль не помнишь — напиши мне, сбросим. Либо в Supabase: Authentication → Users удали своего пользователя и войди заново с новым паролем.');
+            } else {
+              alert('Не получилось: ' + msg);
+            }
+            return;
+          }
+          if(r2.data && r2.data.session){ return; } /* зарегистрировались и вошли */
+          alert('Аккаунт создан, но вход не завершился. В Supabase отключи «Confirm email» (Authentication → Sign In / Providers → Email), затем войди снова.');
         });
+      }).catch(function(e){ alert('Ошибка: ' + (e.message || e)); });
     });
     return;
   }
